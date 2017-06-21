@@ -274,7 +274,7 @@ Create the database connection file:
 Set admin password for FBCTF platform. Note that you will need to replace [Password] below.
 
 `mysql -u root --password=root fbctf -e "DELETE FROM teams WHERE name='admin' AND admin=1"`  
-`mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '\`hhvm -f /var/www/fbctf/extra/hash.php "[Password]"\`', 1, 1, 'admin', NOW())";`  
+``mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '`hhvm -f /var/www/fbctf/extra/hash.php "[Password]"`', 1, 1, 'admin', NOW())";``  
 
 Set the attachments folder to be world writable:
 
