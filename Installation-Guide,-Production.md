@@ -36,8 +36,8 @@ The provision script will autogenerate an administrative password at the very en
 
 If the admin password needs to be reset, run the following commands in the *fbctf* directory:
 
-`source ./extra/lib.sh`
- `set_password [new_password] ctf ctf fbctf $PWD`
+`source ./extra/lib.sh`   
+`set_password [new_password] ctf ctf fbctf $PWD`
 
 After installing the FBCTF platform, access it through your web browser using the configured IP address.
 
@@ -127,22 +127,22 @@ Install MySQL, for use as the database. By default the root password can be set 
 
 Install HHVM, a virtual machine designed to run PHP Hack code:
 
-`sudo apt-get install software-properties-common`
-`sudo apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 0x5a16e7281be7a449`
-`sudo add-apt-repository "deb http://dl.hhvm.com/ubuntu $(lsb_release -sc) main"`
-`sudo apt-get update`
-`sudo apt-get install hhvm`
+`sudo apt-get install software-properties-common`  
+`sudo apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 0x5a16e7281be7a449`  
+`sudo add-apt-repository "deb http://dl.hhvm.com/ubuntu $(lsb_release -sc) main"`  
+`sudo apt-get update`  
+`sudo apt-get install hhvm`  
 
 Parts of HHVM must then be removed, as the present version has an issue rendering it incompatible with FBCTF:
 
-`sudo apt-get remove hhvm`
-`sudo rm -Rf /var/run/hhvm/*`
-`sudo rm -Rf /var/cache/hhvm/*`
+`sudo apt-get remove hhvm`  
+`sudo rm -Rf /var/run/hhvm/*`  
+`sudo rm -Rf /var/cache/hhvm/*`  
 
 Install HHVM version 3.14.5:
 
-`wget -q http://dl.hhvm.com/ubuntu/pool/main/h/hhvm/hhvm_3.14.5~$(lsb_release -sc)_amd64.deb -O /tmp/hhvm_3.14.5~$(lsb_release -sc)_amd64.deb`
-`sudo dpkg -i /tmp/hhvm_3.14.5~$(lsb_release -sc)_amd64.deb`
+`wget -q http://dl.hhvm.com/ubuntu/pool/main/h/hhvm/hhvm_3.14.5~$(lsb_release -sc)_amd64.deb -O /tmp/hhvm_3.14.5~$(lsb_release -sc)_amd64.deb`   
+`sudo dpkg -i /tmp/hhvm_3.14.5~$(lsb_release -sc)_amd64.deb`   
 
 Copy the HHVM configuration over:
 
@@ -162,17 +162,17 @@ Restart HHVM:
 
 Install Composer, a dependency manager for PHP:
 
-`cd /var/www/fbctf`
-`curl -sS https://getcomposer.org/installer | php`
-`php composer.phar install`
-`sudo mv composer.phar /usr/bin`
-`sudo chmod +x /usr/bin/composer.phar`
+`cd /var/www/fbctf`  
+`curl -sS https://getcomposer.org/installer | php`  
+`php composer.phar install`  
+`sudo mv composer.phar /usr/bin`  
+`sudo chmod +x /usr/bin/composer.phar`  
 
 Enable HHVM Repo Authoritative mode:
 
-`cat /etc/hhvm/server.ini | sed "s|/var/run/hhvm/hhvm.hhbc|/var/cache/hhvm/hhvm.hhbc|g" | sudo tee /etc/hhvm/server.ini`
-`sudo hhvm-repo-mode enable /var/www/fbctf`
-`sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc`
+`cat /etc/hhvm/server.ini | sed "s|/var/run/hhvm/hhvm.hhbc|/var/cache/hhvm/hhvm.hhbc|g" | sudo tee /etc/hhvm/server.ini`  
+`sudo hhvm-repo-mode enable /var/www/fbctf`  
+`sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc`  
 
 Install npm, a package manager for JavaScript:
 
@@ -188,37 +188,37 @@ Install nodejs-legacy, a server-side JavaScript environment:
 
 Install npm modules required by the platform:
 
-`sudo npm install --prefix /var/www/fbctf`
-`sudo npm install -g grunt`
-`sudo npm install -g flow-bin`
+`sudo npm install --prefix /var/www/fbctf`  
+`sudo npm install -g grunt`  
+`sudo npm install -g flow-bin`  
 
 Run grunt to generate JavaScript files:
 
-`cd /var/www/fbctf`
+`cd /var/www/fbctf`  
 `grunt`
 
 Choose **one** of the following certificate options, depending on your installation and certificate type preferred:
 
 Generate Self-Signed Certificate:
 
-`sudo mkdir /etc/nginx/certs`
-`sudo openssl req -nodes -newkey rsa:2048 -keyout /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.csr -subj "/O=Facebook CTF"`
-`sudo openssl x509 -req -days 365 -in /etc/nginx/certs/fbctf.csr -signkey /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.crt`
+`sudo mkdir /etc/nginx/certs`  
+`sudo openssl req -nodes -newkey rsa:2048 -keyout /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.csr -subj "/O=Facebook CTF"`  
+`sudo openssl x509 -req -days 365 -in /etc/nginx/certs/fbctf.csr -signkey /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.crt`  
 
 Utilize your own SSL Certificate. Note that you will need to replace [Path to SSL Cert PEM File] and [Path to SSL Key File] below:
 
-`sudo mkdir /etc/nginx/certs`
-`sudo cp [Path to SSL Cert PEM File] /etc/nginx/certs/fbctf.crt`
-`sudo cp [Path to SSL Key File] /etc/nginx/certs/fbctf.key`
+`sudo mkdir /etc/nginx/certs`  
+`sudo cp [Path to SSL Cert PEM File] /etc/nginx/certs/fbctf.crt`  
+`sudo cp [Path to SSL Key File] /etc/nginx/certs/fbctf.key`  
 
 Generate Let’s Encrypt Valid SSL Certificate. Note that you will need to replace [Email] and [Domain] below:
 
-`sudo mkdir /etc/nginx/certs`
-`wget -q https://dl.eff.org/certbot-auto -O /usr/bin/certbot-auto`
-`sudo chmod a+x /usr/bin/certbot-auto`
-`/usr/bin/certbot-auto certonly -n --agree-tos --standalone --standalone-supported-challenges tls-sni-01 -m "[Email]" -d "[Domain]"`
-`sudo ln -s "/etc/letsencrypt/live/[Domain]/fullchain.pem" /etc/nginx/certs/fbctf.crt || true`
-`sudo ln -s "/etc/letsencrypt/live/[Domain]/privkey.pem" /etc/nginx/certs/fbctf.key || true`
+`sudo mkdir /etc/nginx/certs`  
+`wget -q https://dl.eff.org/certbot-auto -O /usr/bin/certbot-auto`  
+`sudo chmod a+x /usr/bin/certbot-auto`  
+`/usr/bin/certbot-auto certonly -n --agree-tos --standalone --standalone-supported-challenges tls-sni-01 -m "[Email]" -d "[Domain]"`  
+`sudo ln -s "/etc/letsencrypt/live/[Domain]/fullchain.pem" /etc/nginx/certs/fbctf.crt || true`  
+`sudo ln -s "/etc/letsencrypt/live/[Domain]/privkey.pem" /etc/nginx/certs/fbctf.key || true`  
 
 Install NGINX, a high performance web server:
 
@@ -226,24 +226,24 @@ Install NGINX, a high performance web server:
 
 Set NGINX configuration options:
 
-`sudo openssl dhparam -out /etc/nginx/certs/dhparam.pem 2048`
+`sudo openssl dhparam -out /etc/nginx/certs/dhparam.pem 2048`  
 
 `cat /var/www/fbctf/extra/nginx.conf | sed "s|CTFPATH|/var/www/fbctf/src|g" | sed "s|CER_FILE|/etc/nginx/certs/fbctf.crt|g" | sed "s|KEY_FILE|/etc/nginx/certs/fbctf.key|g" | sed "s|DHPARAM_FILE|/etc/nginx/certs/dhparam.pem|g" | sudo tee /etc/nginx/sites-available/fbctf.conf`
 
 Continue setting NGINX configuration options:
 
-`sudo rm -f /etc/nginx/sites-enabled/default`
-`sudo ln -sf /etc/nginx/sites-available/fbctf.conf /etc/nginx/sites-enabled/fbctf.conf`
+`sudo rm -f /etc/nginx/sites-enabled/default`  
+`sudo ln -sf /etc/nginx/sites-available/fbctf.conf /etc/nginx/sites-enabled/fbctf.conf`  
 
 Restart NGINX to finish:
 
-`sudo nginx -t`
-`sudo service nginx restart`
+`sudo nginx -t`  
+`sudo service nginx restart`  
 
 Install Unison, a file synchronization tool:
 
-`cd /`
-`curl -sL https://www.archlinux.org/packages/extra/x86_64/unison/download/ | sudo tar Jx`
+`cd /`  
+`curl -sL https://www.archlinux.org/packages/extra/x86_64/unison/download/ | sudo tar Jx`  
 
 Create the FBCTF database:
 
@@ -263,9 +263,9 @@ Import the database logos:
 
 Create a database user. Note that by default you can use user **ctf** with password **ctf**:
 
-`mysql -u root --password=root -e "CREATE USER 'ctf'@'localhost' IDENTIFIED BY 'ctf';" || true`
-`mysql -u root --password=root -e "GRANT ALL PRIVILEGES ON fbctf.* TO 'ctf'@'localhost';"`
-`mysql -u root --password=root -e "FLUSH PRIVILEGES;"`
+`mysql -u root --password=root -e "CREATE USER 'ctf'@'localhost' IDENTIFIED BY 'ctf';" || true`  
+`mysql -u root --password=root -e "GRANT ALL PRIVILEGES ON fbctf.* TO 'ctf'@'localhost';"`  
+`mysql -u root --password=root -e "FLUSH PRIVILEGES;"`  
 
 Create the database connection file:
 
@@ -273,22 +273,22 @@ Create the database connection file:
 
 Set admin password for FBCTF platform. Note that you will need to replace [Password] below.
 
-`mysql -u root --password=root fbctf -e "DELETE FROM teams WHERE name='admin' AND admin=1"`
-`mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '`hhvm -f /var/www/fbctf/extra/hash.php "[Password]"`', 1, 1, 'admin', NOW())";`
+`mysql -u root --password=root fbctf -e "DELETE FROM teams WHERE name='admin' AND admin=1"`  
+`mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '`hhvm -f /var/www/fbctf/extra/hash.php "[Password]"`', 1, 1, 'admin', NOW())";`  
 
 Set the attachments folder to be world writable:
 
-`sudo chmod 777 "/var/www/fbctf/src/data/attachments"`
-`sudo chmod 777 "/var/www/fbctf/src/data/attachments/deleted"`
+`sudo chmod 777 "/var/www/fbctf/src/data/attachments"`  
+`sudo chmod 777 "/var/www/fbctf/src/data/attachments/deleted"`  
 
 Create and set the custom logos folder to be world writable:
 
-`sudo mkdir -p "/var/www/fbctf/src/data/customlogos"`
-`sudo chmod 777 "/var/www/fbctf/src/data/customlogos"`
+`sudo mkdir -p "/var/www/fbctf/src/data/customlogos"`  
+`sudo chmod 777 "/var/www/fbctf/src/data/customlogos"`  
 
 Your installation should be complete! Access the IP address of the platform in your browser, then login at the upper right hand corner of the window using admin and the password you created.
 
 If you are having any issues, be sure to first examine the following logs for information:
 
-`/var/log/nginx/error.log`
-`/var/log/hhvm/error.log`
+`/var/log/nginx/error.log`  
+`/var/log/hhvm/error.log`  
