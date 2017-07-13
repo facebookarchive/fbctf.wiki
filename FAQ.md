@@ -66,7 +66,7 @@ If you still cannot find any information to resolve your issue, please post unde
 
 When discovering a bug in the platform, first search the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). You may find that somebody else has already reported the issue, or that it’s a misconfiguration. Update the existing issue as appropriate.
 
-If nobody else has reported the issue, file a new issue on the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). Ensure you provide all relevant details (see: How do I obtain assistance with FBCTF?). If you already have a workaround, provide that information in your issue request.
+If nobody else has reported the issue, file a new issue on the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). Ensure you provide all relevant details, as shown [above](https://github.com/facebook/fbctf/wiki/FAQ#how-do-i-obtain-assistance-with-fbctf). If you already have a workaround, provide that information in your issue request.
 
 If you have found a solution or are providing a bug fix for the issue at hand, please file a Pull Request on GitHub with the corrections. The FBCTF team always appreciates external ideas and assistance!
 
