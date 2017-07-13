@@ -121,7 +121,7 @@ set_password new_password ctf ctf fbctf $PWD`
 
 ## How can I debug issues with FBCTF?
 
-## Always check the HHVM log for issues. This is located by default at:
+Always check the HHVM log for issues. This is located by default at:
 
 `/var/log/hhvm/error.log`
 
