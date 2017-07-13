@@ -88,6 +88,10 @@ You can build your own challenges or use various public challenges found online.
 
 You can request access to these challenges by contacting [ctf@fb.com](mailto:ctf@fb.com) with your GitHub username and background on your event. Demo starter levels for the platform are located [here](https://github.com/facebook/fbctf/tree/master/demo_levels).
 
+## Can I run the platform without SSL?
+
+No, not without modification. The platform was designed only to run over HTTPS/SSL. You must use either a self-signed certificate, your own certificate, or a certificate generated from [Let’s Encrypt](https://letsencrypt.org/).
+
 ## Can I host a large event using the FBCTF platform?
 
 Events of up to 70 teams have successfully been run with FBCTF, utilizing a Large EC2 instance. The platform was designed to scale efficiently.
@@ -289,7 +293,3 @@ The FBCTF platform has built-in import and export functions on the Controls admi
     ]
 }
 ```
-
-## Can I run the platform without SSL?
-
-No, not without modification. The platform was designed only to run over HTTPS/SSL. You must use either a self-signed certificate, your own certificate, or a certificate generated from [Let’s Encrypt](https://letsencrypt.org/).
