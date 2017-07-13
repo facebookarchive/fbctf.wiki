@@ -112,6 +112,10 @@ Production mode is designed strictly for use of the platform. By default, it wil
 
 The platform is accessed through HTTP on the server you provisioned. For example, http://10.10.10.5 on Vagrant.
 
+## What directory is the platform installed in?
+
+By default, the FBCTF platform is installed in `/var/www/fbctf`
+
 ## Why am I getting a blank page or bad gateway error when accessing the platform?
 
 * Ensure Ubuntu 14.04 x64 is being utilized. The platform is only supported on this distro.
@@ -289,7 +293,3 @@ The FBCTF platform has built-in import and export functions on the Controls admi
 ## Can I run the platform without SSL?
 
 No, not without modification. The platform was designed only to run over HTTPS/SSL. You must use either a self-signed certificate, your own certificate, or a certificate generated from [Let’s Encrypt](https://letsencrypt.org/).
-
-## What directory is the platform installed in?
-
-By default, the FBCTF platform is installed in `/var/www/fbctf`
