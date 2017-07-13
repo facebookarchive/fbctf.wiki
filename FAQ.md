@@ -36,9 +36,9 @@ For samples of challenges and quizzes, please see the [demo_levels] (https://git
 
 Start by looking through the provided documentation:
 
-*[Readme](https://github.com/facebook/fbctf/blob/master/README.md)
-*[Frequently Asked Questions](https://github.com/facebook/fbctf/wiki/FAQ)
-*[Challenge Overview](https://github.com/facebook/fbctf/wiki/FBCTF-Challenge-Overview)
+* [Readme](https://github.com/facebook/fbctf/blob/master/README.md)
+* [Frequently Asked Questions](https://github.com/facebook/fbctf/wiki/FAQ)
+* [Challenge Overview](https://github.com/facebook/fbctf/wiki/FBCTF-Challenge-Overview)
 
 Remember that if you are having an issue, chances are high that somebody else has experienced it in the past. Search through the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues).
 
