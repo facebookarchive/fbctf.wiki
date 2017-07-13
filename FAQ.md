@@ -62,6 +62,14 @@ If you still cannot find any information to resolve your issue, please post unde
 * Relevant output from any logs examined above.
 * All steps you have taken to resolve the issue.
 
+## I found a bug, what should I do?
+
+When discovering a bug in the platform, first search the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). You may find that somebody else has already reported the issue, or that it’s a misconfiguration. Update the existing issue as appropriate.
+
+If nobody else has reported the issue, file a new issue on the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). Ensure you provide all relevant details (see: How do I obtain assistance with FBCTF?). If you already have a workaround, provide that information in your issue request.
+
+If you have found a solution or are providing a bug fix for the issue at hand, please file a Pull Request on GitHub with the corrections. The FBCTF team always appreciates external ideas and assistance!
+
 ## How can I change the Language used for the platform?
 
 FBCTF supports a wide range of languages, and can be changed by selecting the appropriate language at the bottom of the admin configuration page. More languages are constantly being added to the platform.
@@ -162,9 +170,9 @@ Utilize the *Tokenized Registration* Type under the admin panel. This prevents t
 
 ## What is the difference between Quizzes and Flags?
 
-Quizzes are the simplest type of Level, and should be utilized for simple question and answer puzzles. All information in order to complete the puzzle should be contained in the Quiz question.
+*Quizzes* are the simplest type of Level, and should be utilized for simple question and answer puzzles. All information in order to complete the puzzle should be contained in the Quiz question.
 
-Flags are intended as a more interactive type of Level, and can include Attachments as well as Links. For example, you can link to a web server where teams must hack a web service in order to generate the Flag answer. Alternatively you can also attach files, such as a Python script that must be reverse engineered in order to generate the answer.
+*Flags* are intended as a more interactive type of Level, and can include Attachments as well as Links. For example, you can link to a web server where teams must hack a web service in order to generate the Flag answer. Alternatively you can also attach files, such as a Python script that must be reverse engineered in order to generate the answer.
 
 ## What is the difference between Disabling and Deleting a Team?
 
@@ -190,14 +198,6 @@ It is also important that you understand how Memcached works with the FBCTF plat
 
 `echo 'flush_all' | nc localhost 11211`
 
-## I found a bug, what should I do?
-
-When discovering a bug in the platform, first search the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). You may find that somebody else has already reported the issue, or that it’s a misconfiguration. Update the existing issue as appropriate.
-
-If nobody else has reported the issue, file a new issue on the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). Ensure you provide all relevant details (see: How do I obtain assistance with FBCTF?). If you already have a workaround, provide that information in your issue request.
-
-If you have found a solution or are providing a bug fix for the issue at hand, please file a Pull Request on GitHub with the corrections. The FBCTF team always appreciates external ideas and assistance!
-
 ## Why can’t Teams in the event click on Countries or perform other actions?
 
 The Team in question may have been logged out of the event, due to session invalidation by an admin or a session timeout. The team should refresh the page, which will lead back to the login page if their session has been invalidated.
@@ -208,15 +208,15 @@ Backup and restoration of entire events can be done either through the FBCTF pla
 
 Through the FBCTF Platform:
 
-1 Click the *Controls* tab under the Game Admin panel.
-2 Click *Export Full Game* to export your event.
-3 Click *Import Full Game* to import your saved event.
+1. Click the *Controls* tab under the Game Admin panel.
+2. Click *Export Full Game* to export your event.
+3. Click *Import Full Game* to import your saved event.
 
 Through the Command Line:
 
-1 Backup database by typing `mysqldump -u ctf -p fbctf > backup.sql`
-2 Restore database by typing `cat backup.sql | mysql -u ctf -p fbctf`
-3 Flush Memcached by typing `echo 'flush_all' | nc localhost 11211`
+1. Backup database by typing `mysqldump -u ctf -p fbctf > backup.sql`
+2. Restore database by typing `cat backup.sql | mysql -u ctf -p fbctf`
+3. Flush Memcached by typing `echo 'flush_all' | nc localhost 11211`
 
 Note that Memcached should always be flushed after any type of data import.
 
