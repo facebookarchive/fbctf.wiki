@@ -44,18 +44,18 @@ Remember that if you are having an issue, chances are high that somebody else ha
 
 Examine your installation and operational logs. At times these logs will provide a clear answer to your issue. Look through the following logs, and note any anomalies:
 
-*/var/log/hhvm/error.log
-*/var/log/nginx/error.log
-*Output of provision.sh script
+* /var/log/hhvm/error.log
+* /var/log/nginx/error.log
+* Output of provision.sh script
 
 If you still cannot find any information to resolve your issue, please post under the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). When posting your issue, ensure you include as much information as possible. This will assist developers with tracking down and resolving your issue. Include the following information in your post:
 
-*Informative and Concise Subject for your Issue
-*Current version of FBCTF installed (commit head)
-*System and Installation details, such as the Linux distribution used, and installation method you chose.
-*Detailed description of the problem. Include steps to reproduce the problem when possible.
-*Screenshots to help describe the problem when appropriate.
-*Relevant output from any logs examined above.
-*All steps you have taken to resolve the issue.
+* Informative and Concise Subject for your Issue
+* Current version of FBCTF installed (commit head)
+* System and Installation details, such as the Linux distribution used, and installation method you chose.
+* Detailed description of the problem. Include steps to reproduce the problem when possible.
+* Screenshots to help describe the problem when appropriate.
+* Relevant output from any logs examined above.
+* All steps you have taken to resolve the issue.
 
 
