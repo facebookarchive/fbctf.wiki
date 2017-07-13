@@ -234,7 +234,8 @@ No. Teams take no penalty for answering levels incorrectly. Only the Default Bon
 
 The FBCTF platform has built-in import and export functions on the Controls admin page. You can create levels externally using a standardized JSON format, as shown below:
 
-```{
+```
+{
     "levels": [
         {
             "type": "quiz",
