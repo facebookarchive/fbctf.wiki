@@ -282,7 +282,8 @@ The FBCTF platform has built-in import and export functions on the Controls admi
             "penalty": 0
         }
     ]
-}```
+}
+```
 
 ## Can I run the platform without SSL?
 
