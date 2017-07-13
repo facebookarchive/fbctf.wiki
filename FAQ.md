@@ -119,7 +119,7 @@ If you lose or forget the admin password for the platform, run the following com
 `source ./extra/lib.sh
 set_password new_password ctf ctf fbctf $PWD`
 
-How can I debug issues with FBCTF?
+## How can I debug issues with FBCTF?
 
 ## Always check the HHVM log for issues. This is located by default at:
 
