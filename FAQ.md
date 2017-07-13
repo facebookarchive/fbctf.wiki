@@ -34,7 +34,7 @@ The FBCTF team maintains a private repository of challenges, designed for the co
 
 You can request access to these challenges by contacting ctf@fb.com with your GitHub username and background on your event. Demo starter levels for the platform are located here.
 
-For samples of challenges and quizzes, please see the [demo_levels (https://github.com/facebook/fbctf/tree/master/demo_levels) file in this repository.
+For samples of challenges and quizzes, please see the [demo_levels](https://github.com/facebook/fbctf/tree/master/demo_levels) file in this repository.
 
 ## How do I obtain assistance with FBCTF?
 
