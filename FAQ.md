@@ -210,6 +210,16 @@ It is also important that you understand how Memcached works with the FBCTF plat
 
 The Team in question may have been logged out of the event, due to session invalidation by an admin or a session timeout. The team should refresh the page, which will lead back to the login page if their session has been invalidated.
 
+## How do I make a code change to FBCTF in Production Mode?
+
+In production mode, FBCTF utilizes HHVM in *Repo Authoritative Mode*. This compiles the PHP source files into a bytecode repo, increasing speed and efficiency. When code changes are made to the PHP source files, the HHVM repo must be rebuilt. After making your code changes, run the following commands to rebuild the HHVM repo:
+
+'sudo rm /var/run/hhvm/hhvm.hhbc
+sudo hhvm-repo-mode enable "/var/www/fbctf"
+sudo chown www-data:www-data /var/run/hhvm/hhvm.hhbc
+sudo service hhvm start
+sudo service nginx restart'
+
 ## How can I backup and restore an event using the Database?
 
 Backup and restoration of entire events can be done either through the FBCTF platform or on the command line.
