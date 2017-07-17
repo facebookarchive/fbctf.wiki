@@ -215,9 +215,9 @@ The Team in question may have been logged out of the event, due to session inval
 In production mode, FBCTF utilizes HHVM in *Repo Authoritative Mode*. This compiles the PHP source files into a bytecode repo, increasing speed and efficiency. When code changes are made to the PHP source files, the HHVM repo must be rebuilt. After making your code changes, run the following commands to rebuild the HHVM repo:
 
 ```
-sudo rm /var/run/hhvm/hhvm.hhbc
+sudo rm /var/cache/hhvm/hhvm.hhbc
 sudo hhvm-repo-mode enable "/var/www/fbctf"
-sudo chown www-data:www-data /var/run/hhvm/hhvm.hhbc
+sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc
 sudo service hhvm start
 sudo service nginx restart
 ```
