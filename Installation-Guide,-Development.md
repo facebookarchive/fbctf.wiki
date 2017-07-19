@@ -1,6 +1,6 @@
 **Overview**
 
-The FBCTF platform was designed with flexibility in mind, allowing for different types of installations, depending on the needs of the end user. The FBCTF platform can be installed either in Development Mode, or Production Mode. Development is for development, and production is intended for live events utilizing the FBCTF platform. 
+The FBCTF platform was designed with flexibility in mind, allowing for different types of installations, depending on the needs of the end user. The FBCTF platform can be installed either in Development Mode, or Production Mode. Development is for testing and agility, and production is intended for live events utilizing the FBCTF platform. 
 
 
 ## Development Installation
