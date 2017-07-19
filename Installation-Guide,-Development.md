@@ -7,7 +7,7 @@ The FBCTF platform was designed with flexibility in mind, allowing for different
 
 Development is intended for FBCTF development. There are several commonalities, regardless of development installation method.
 
-The operating system for the FBCTF platform should be Ubuntu 14.04 x64. This is the only supported operating system at the current time.
+The operating system for the FBCTF platform should be Ubuntu 14.04 x64 (Trusty). This is the only supported operating system at the current time.
 
 The default admin username and password for the FBCTF platform will always be admin and password.
 
