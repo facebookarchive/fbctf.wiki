@@ -2,15 +2,19 @@
 
 The FBCTF platform was designed with flexibility in mind, allowing for different types of installations, depending on the needs of the end user. The FBCTF platform can be installed either in Development Mode, or Production Mode. Development is for testing and agility, and production is for better performance and typically used for live events. Production mode utilizes an HHVM web cache, which speed up processing.
 
-
 ## Development Installation
 
 Development is intended for FBCTF development. There are several commonalities, regardless of development installation method.
 
 The operating system for the FBCTF platform should be Ubuntu 14.04 x64 (Trusty). This is the only supported operating system at the current time.
 
-The default admin username and password for the FBCTF platform will always be admin and password.
+The default admin username and password for the FBCTF platform will always be `admin` and `password`.
 
+**Regardless** of your installation method, ensure your date and time is correct on the base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 14.04
+
+`sudo service ntp stop`
+`sudo ntpd -gq`
+`sudo service ntp start`
 
 ## Vagrant (Preferred)
 
