@@ -8,7 +8,7 @@ Production is intended for live events utilizing the FBCTF platform. Installatio
 
 Please note that regardless of the installation method, your VM must have at least 2GB of memory. This is required for the Composer part of the installation.
 
-*Regardless* of your installation method, ensure the date and time is correct on your base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 14.04
+*Regardless* of your installation method, ensure the date and time is correct on your base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 14.04:
 
 `sudo apt-get install ntp`  
 `sudo service ntp stop`  
