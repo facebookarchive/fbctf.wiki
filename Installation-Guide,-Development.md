@@ -10,7 +10,7 @@ The operating system for the FBCTF platform should be Ubuntu 14.04 x64 (Trusty).
 
 The default admin username and password for the FBCTF platform will always be `admin` and `password`.
 
-*Regardless* of your installation method, ensure the date and time is correct on your base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 14.04
+*Regardless* of your installation method, ensure the date and time is correct on your base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 14.04:
 
 `sudo apt-get install ntp`  
 `sudo service ntp stop`  
