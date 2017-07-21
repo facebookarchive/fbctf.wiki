@@ -14,7 +14,7 @@ The default admin username and password for the FBCTF platform will always be `a
 
 `sudo service ntp stop
 sudo ntpd -gq
-sudo service ntp start
+sudo service ntp start`
 
 ## Vagrant (Preferred)
 
