@@ -8,6 +8,12 @@ Production is intended for live events utilizing the FBCTF platform. Installatio
 
 Please note that regardless of the installation method, your VM must have at least 2GB of memory. This is required for the Composer part of the installation.
 
+*Regardless* of your installation method, ensure your date and time is correct on the base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 14.04
+
+`sudo service ntp stop`  
+`sudo ntpd -gq`  
+`sudo service ntp start`  
+
 ## Manual (Preferred)
 
 Ubuntu 14.04 x64 should first be installed as the hosting system. This is currently the only supported operating system. Ensure that you only install the base system without extras such as LAMP. This will cause issues with the FBCTF installation.
