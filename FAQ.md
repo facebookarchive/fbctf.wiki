@@ -133,7 +133,7 @@ By default, the FBCTF platform is installed in `/var/www/fbctf`
 If you lose or forget the admin password for the platform, run the following commands from the fbctf folder. The parameters must be changed if you have not utilized the defaults in the database name, user, and password:
 
 `source /var/www/fbctf/extra/lib.sh`  
-`set_password new_password ctf ctf fbctf /var/www/fbctf/`
+`set_password [new_password] ctf ctf fbctf /var/www/fbctf/`
 
 ## How do I reset the database from the command line?
 
