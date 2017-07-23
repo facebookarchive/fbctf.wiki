@@ -141,7 +141,7 @@ If you need to reset your database, the following command will set it back to or
 
 `cat /var/www/fbctf/database/schema.sql /var/www/fbctf/database/countries.sql /var/www/fbctf/database/logos.sql | mysql -u ctf -p fbctf`  
 
-The admin password can then be reset using [these](https://github.com/facebook/fbctf/wiki/FAQ#how-do-i-reset-the-admin-password-for-the-platform) instructions above.
+The admin password must then be reset using [these](https://github.com/facebook/fbctf/wiki/FAQ#how-do-i-reset-the-admin-password-for-the-platform) instructions above.
 
 ## How can I debug issues with FBCTF?
 
