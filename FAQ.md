@@ -137,7 +137,7 @@ If you lose or forget the admin password for the platform, run the following com
 
 ## How do I reset the database from the command line?
 
-If you need to reset your database, the following commands will set it back to original defaults. Note that the admin password can be reset 
+If you need to reset your database, the following commands will set it back to original defaults. Note that the default database password is `ctf`.
 
 `cat /var/www/fbctf/database/schema.sql /var/www/fbctf/database/countries.sql /var/www/fbctf/database/logos.sql | mysql -u ctf -p fbctf`  
 
