@@ -10,9 +10,9 @@ The FBCTF platform was designed with flexibility in mind, allowing for different
 
 You will need to select your mode, _production_ or _development_ before proceeding.
 
-Note that the following commands must be run before beginning your provision:
+**Note that the following commands must be run before beginning your provision:**
 
-`sudo apt-get update`
+`sudo apt-get update`  
 `sudo apt-get install git`
 
 ## Quick Setup Options
