@@ -88,6 +88,8 @@ Login with the credentials admin and the password generated at the end of the pr
 
 ## Provision Script Details
 
+**NOTE: This is currently out of date. It will be updated after the upgrade to Ubuntu 16.04**
+
 Some users may wish to break down the FBCTF platform installation, and perform all steps manually. The instructions can be found below. Note that parameters are left as their default values, but can be changed in many cases. This includes authentication information, certain folder locations, and how SSL certificates are generated.
 
 For any FBCTF installation, it is highly recommended that you utilize the supported operating system, Ubuntu 14.04 x64, and have at least 1GB of memory.
