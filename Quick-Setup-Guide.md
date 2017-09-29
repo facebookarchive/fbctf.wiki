@@ -19,8 +19,8 @@ You will need to select your mode, _production_ or _development_ before proceedi
 
 Option | Description
 --- | ---
-[Direct Installation](#direct-install)|Used when directly installing to the system you are on; this is useful when installing on bare metal, an existing VM, or a cloud-based host.
-[Multi-Server Direct Installation](#multi-direct-install)|Used when directly installing the platform with each service on a separate system; this is useful when installing on bare metal systems, existing VMs, or cloud-based hosts.
+[Direct Installation](#direct-install)|Used when directly installing to the system you are on; this is useful when installing on bare metal, an existing VM, or a cloud-based host. **Recommended for small events**.
+[Multi-Server Direct Installation](#multi-direct-install)|Used when directly installing the platform with each service on a separate system; this is useful when installing on bare metal systems, existing VMs, or cloud-based hosts. **Recommended for large events**.
 [Standard Docker Startup](#docker)|Used when running FBCTF as a single docker container.
 [Multi-Container Docker Startup](#multi-docker)|Used when running FBCTF on docker with each service hosted in a separate docker container.  This mode should provide better performance but requires additional system resources.
 [Standard Vagrant Startup](#vagrant)|Used when running FBCTF as a single vagrant container.
