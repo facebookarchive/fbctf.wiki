@@ -217,7 +217,9 @@ Memcached is utilized for the FBCTF platform, in order to make efficient use of 
 
 When performing all actions through the FBCTF platform, Memcached will be flushed automatically when appropriate. However, if changes are being made to the database outside the platform (manually, or via scripting), Memcached must be flushed in many cases. This can be done by running the following command:
 
-`echo 'flush_all' | nc localhost 11211`  
+```
+echo 'flush_all' | nc localhost 11211
+```
 
 ## How can teams utilize custom icons?
 
@@ -255,7 +257,9 @@ Yes. However, great care must be taken. Ensure you match database calls as made 
 
 It is also important that you understand how Memcached works with the FBCTF platform. In general, flush Memcached after making any changes to the database. This can be performed by running the following command:
 
-`echo 'flush_all' | nc localhost 11211`  
+```
+echo 'flush_all' | nc localhost 11211
+```
 
 ## How do I make a code change to FBCTF in Production Mode?
 
