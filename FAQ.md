@@ -13,13 +13,13 @@ The platform was built with education and competition organizers in mind. Dozens
 
 ## What kind of license does the FBCTF platform utilize?
 
-Facebook CTF is provided with a Attribution-Non Commercial Creative Commons (CC BY-NC 4.0) License. You can learn more about the Creative Commons license here.
+Facebook CTF is provided with a Attribution-Non Commercial Creative Commons (CC BY-NC 4.0) License. You can learn more about the Creative Commons license [here](https://creativecommons.org/licenses/by-nc/4.0/).
 
 ## How do I use Facebook's CTF?
 
 * Organize a competition. This can be with as few as two participants and up to several thousand. Players can participate in-person, online, or a combination of the two.
 * Follow the setup instructions in GitHub repo to spin up the platform infrastructure.
-* Enter challenges into Admin Panel. For a step-by-step guide, please see the demo_levels file in the repo.
+* Enter challenges into Admin Panel. For a step-by-step guide, please see the [demo_levels](https://github.com/facebook/fbctf/tree/master/demo_levels) file in the repo.
 * Register participants in teams
 * Hack away!
 
@@ -29,30 +29,30 @@ Anyone can contribute towards the FBCTF platform. Using GitHub, you can generate
 
 The FBCTF team is always open to comments, suggestions, and improvements on the platform!
 
-Please see the CONTRIBUTING guide for more details.
+Please see the [CONTRIBUTING](https://github.com/facebook/fbctf/blob/master/CONTRIBUTING.md) guide for more details.
 
 ## Where can I find challenges for the FBCTF platform?
 
 The difficulty of any the game depends entirely on the challenges chosen by the organizer. The user experiences was designed to be easy enough for anyone to use. Facebook has hosted CTFs across all age and skill levels from middle school to advanced security engineers.
 
-You can build your own challenges or use various public challenges found online. For tips and tricks in crafting your own challenges, check out PPP’s awesome documentation here. You will also find some example levels within the FBCTF project, here.
+You can build your own challenges or use various public challenges found online. For tips and tricks in crafting your own challenges, check out PPP’s awesome documentation [here](https://github.com/pwning/docs/blob/master/suggestions-for-running-a-ctf.markdown). You will also find some example levels within the FBCTF project, [here](https://github.com/facebook/fbctf/tree/master/demo_levels).
 
 Additionally, the FBCTF team is working on creating a private repository of custom challenges, focused on collegiate and advanced-level competitions. You can request access to these challenges by contacting ctf@fb.com with your GitHub username and background on your event. We’ll add you to the private repo once it’s completed.
  
-In the meantime, feel free to use the collegiate - focused challenges found here, or the more intermediate challenges here. Sample trivia/ quiz questions can be found here.
+In the meantime, feel free to use the collegiate - focused challenges found [here](http://bit.ly/2ep8a6n), or the more intermediate challenges [here](https://github.com/NeverLAN-CTF/). Sample trivia/ quiz questions can be found [here](https://www.dropbox.com/s/6v08hl86xiezh1r/Example%2520Trivia%2520Questions.docx?dl=0).
 
-The most extensive repository of challenges, however, is available at captf. We’ve used them all to great success in the past.
+The most extensive repository of challenges, however, is available at [captf](https://captf.com/). We’ve used them all to great success in the past.
 
 ## How do I get started using FBCTF?
 
-Start with the Quick Setup Guide, from there you can learn more about administration of FBCTF within the Admin Guide. 
+Start with the [Quick Setup Guide](https://github.com/facebook/fbctf/wiki/Quick-Setup-Guide). You can also learn more about administration of FBCTF within the [Admin Guide](https://github.com/facebook/fbctf/wiki/Admin-Guide). 
 
 ## How do I obtain assistance with FBCTF?
 
 Start by looking through the provided documentation:
 
-* Readme
-* Frequently Asked Questions
+* [Readme](https://github.com/facebook/fbctf/blob/master/README.md)
+* [Frequently Asked Questions](https://github.com/facebook/fbctf/wiki/FAQ)
 * Troubleshooting and Performance Guide
 
 Remember that if you are having an issue, chances are high that somebody else has experienced it in the past. Search through the GitHub FBCTF Issues section.
