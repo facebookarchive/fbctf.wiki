@@ -53,18 +53,17 @@ Start by looking through the provided documentation:
 
 * [Readme](https://github.com/facebook/fbctf/blob/master/README.md)
 * [Frequently Asked Questions](https://github.com/facebook/fbctf/wiki/FAQ)
-* Troubleshooting and Performance Guide
+* [Troubleshooting and Performance Guide](https://github.com/facebook/fbctf/wiki/Troubleshooting-and-Performance-Guide)
 
-Remember that if you are having an issue, chances are high that somebody else has experienced it in the past. Search through the GitHub FBCTF Issues section.
+Remember that if you are having an issue, chances are high that somebody else has experienced it in the past. Search through the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues).
 
 Examine your installation and operational logs. At times these logs will provide a clear answer to your issue. Look through the following logs, and note any anomalies:
 
-* /var/log/hhvm/error.log
-* /var/log/nginx/error.log
-* Output of provision.sh script
+* `/var/log/hhvm/error.log`
+* `/var/log/nginx/error.log`
+* Output of `provision.sh` script
 
-If you still cannot find any information to resolve your issue, please post under the GitHub FBCTF Issues section. When posting your issue, ensure you include as much information as possible. This will assist developers with tracking down and resolving your issue. Include the following information in your post:
-
+If you still cannot find any information to resolve your issue, please post under the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). When posting your issue, ensure you include as much information as possible. This will assist developers with tracking down and resolving your issue. Include the following information in your post:
 
 * Informative and Concise Subject for your Issue
 * Current version of FBCTF installed (commit head)
@@ -76,13 +75,13 @@ If you still cannot find any information to resolve your issue, please post unde
 
 ## I found a bug, what should I do?
 
-When discovering a bug in the platform, first search the GitHub FBCTF Issues section. You may find that somebody else has already reported the issue, or that it’s a misconfiguration. Update the existing issue as appropriate.
+When discovering a bug in the platform, first search the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). You may find that somebody else has already reported the issue, or that it’s a misconfiguration. Update the existing issue as appropriate.
 
-If nobody else has reported the issue, file a new issue on the GitHub FBCTF Issues section. Ensure you provide all relevant details, as shown above. If you already have a workaround, provide that information in your issue request.
+If nobody else has reported the issue, file a new issue on the [GitHub FBCTF Issues section](https://github.com/facebook/fbctf/issues). Ensure you provide all relevant details, as shown above. If you already have a workaround, provide that information in your issue request.
 
 If you have found a solution or are providing a bug fix for the issue at hand, please file a Pull Request on GitHub with the corrections. The FBCTF team always appreciates external ideas and assistance!
 
-Facebook also has bug bounty program that includes FBCTF. If you find a security vulnerability in the platform, please submit it via the process outlined on that page and do not file a public issue.
+Facebook also has [bug bounty program](https://www.facebook.com/whitehat/) that includes FBCTF. If you find a security vulnerability in the platform, please submit it via the process outlined on that page and do not file a public issue.
 
 ## How can I change the Language used for the platform?
 
@@ -90,13 +89,13 @@ FBCTF supports a wide range of languages, and can be changed by selecting the ap
 
 ## What kind of Rules should I use for an event?
 
-You can find a FBCTF created template of general rules for an event here. This should be modified depending on the structure and style of your event.
+You can find a FBCTF created template of general rules for an event [here](https://github.com/facebook/fbctf/wiki/Rules). This should be modified depending on the structure and style of your event.
 
 ## How difficult should the challenges be when designing a FBCTF event?
 
 The difficulty of any the game depends entirely on the challenges chosen by the organizer. The user experience itself was designed to be easy enough for anyone to use. Facebook has hosted CTFs across all age and skill levels from middle school to advanced security engineers.
 
-To see examples of challenges you can use in the platform and their difficulty level, see the Where can I find challenges for the FBCTF platform section above.
+To see examples of challenges you can use in the platform and their difficulty level, see the _Where can I find challenges for the FBCTF platform_ section above.
 
 ## Can I run the platform without SSL?
 
@@ -121,17 +120,17 @@ It is extremely important to note that there are many variables when considering
 
 The FBCTF platform can handle thousands of users when properly configured and load balanced in a multi-server setup. Like any large deployment, you should ensure the platform is well tuned and tested before the event.
 
-See the Troubleshooting and Performance Guide for more details on tuning performance.
+See the [Troubleshooting and Performance Guide](https://github.com/facebook/fbctf/wiki/Troubleshooting-and-Performance-Guide) for more details on tuning performance.
 
 ## Can I host a large event using the FBCTF platform?
 
-Yes. How large depends on a number of factors as shown in the above section, How many users can the FBCTF instance support?
+Yes. How large depends on a number of factors as shown in the above section, _How many users can the FBCTF instance support_?
 
 Utilizing a Large EC2 Instance, events of up to 70 teams have successfully been run.
 
 Utilizing a Multi-Server FBCTF deployment with load balancing, events of up to 950 teams have successfully been run.
 
-See the Troubleshooting and Performance Guide for more details on tuning performance.
+See the [Troubleshooting and Performance Guide](https://github.com/facebook/fbctf/wiki/Troubleshooting-and-Performance-Guide) for more details on tuning performance.
 
 ## What size cloud instance should I utilize for FBCTF?
 
@@ -139,7 +138,7 @@ This depends heavily on the number of participants utilizing the platform during
 
 For larger events over ~200 users, you should utilize a multi-server setup with FBCTF. Otherwise you will likely run into network stack limits, regardless of the instance size.
 
-See the Troubleshooting and Performance Guide for more details on tuning performance.
+See the [Troubleshooting and Performance Guide](https://github.com/facebook/fbctf/wiki/Troubleshooting-and-Performance-Guide) for more details on tuning performance.
 
 ## When should I utilize a multi-server setup for FBCTF?
 
@@ -147,61 +146,61 @@ Large events of over ~200 users will likely required a multi-server setup for FB
 
 Note that multi-event setups can be even more effective when utilizing load balancing with HHVM servers. Extremely large events (over ~500 users) may also require load balancing of NGINX and Memcached servers. Keep in mind that the multi-server setup, and the load balancing of various servers, causes additional network overhead, and should only be utilized for large events.
 
-See the Troubleshooting and Performance Guide for more details on tuning performance.
+See the [Troubleshooting and Performance Guide](https://github.com/facebook/fbctf/wiki/Troubleshooting-and-Performance-Guide) for more details on tuning performance.
 
 ## Should I use Development or Production mode when provisioning?
 
 Development mode is designed for development of the platform, and generates a self-signed SSL certificate. It is highly recommended if you use this mode, to utilize Vagrant and VirtualBox as the provider. This ensures environmental stability and compatibility with the project. When provisioning in development mode, the admin password for the platform will always be password.
 
-Production mode is designed strictly for use of the platform. By default, it will generate a valid SSL certificate using Let’s Encrypt. Note that when utilizing Let’s Encrypt, there are limits on the number of certificates which can be generated. Review the latest limits here.
+Production mode is designed strictly for use of the platform. By default, it will generate a valid SSL certificate using Let’s Encrypt. Note that when utilizing Let’s Encrypt, there are limits on the number of certificates which can be generated. Review the latest limits [here](https://letsencrypt.org/docs/rate-limits/).
 
 Production mode generates a random password at the end of the provisioning script. Ensure you note this password, as this is the only time it will be displayed.
 
 ## How do I access the platform after installation?
 
-The platform can be accessed through HTTPS on the server you provisioned. Utilize the IP address of the system, for example https://192.168.1.100. If the system is public, you should use the public IP address or domain name if applicable.
+The platform can be accessed through HTTPS on the server you provisioned. Utilize the IP address of the system, for example [https://192.168.1.100](https://192.168.1.100/). If the system is public, you should use the public IP address or domain name if applicable.
 
-When utilizing vagrant, the location is set to https://10.10.10.5
+When utilizing vagrant, the location is set to [https://10.10.10.5](https://10.10.10.5/)
 
 ## What directory is the platform installed in?
 
-By default, the FBCTF platform is installed in /var/www/fbctf
+By default, the FBCTF platform is installed in `/var/www/fbctf`  
 
 ## How do I reset the admin password for the platform?
 
 If you lose or forget the admin password for the platform, run the following commands from the fbctf folder. The parameters must be changed if you have not utilized the defaults in the database name, user, and password:
 
-source ./extra/lib.sh
-set_password new_password ctf ctf fbctf $PWD
+`source ./extra/lib.sh`  
+`set_password new_password ctf ctf fbctf $PWD`  
 
 These are arguments you can specify to the script:
 
-set_password <new_password> <db_user> <db_password> <db_name> <present working directory>
+`set_password <new_password> <db_user> <db_password> <db_name> <present working directory>`  
 
 ## How can I debug issues with FBCTF?
 
-See the FBCTF Troubleshooting Guide for details on troubleshooting issues in platform.
+See the [Troubleshooting and Performance Guide](https://github.com/facebook/fbctf/wiki/Troubleshooting-and-Performance-Guide) for details on troubleshooting issues in platform.
 
 ## How do I reset the database from the command line?
 
 If you need to reset your database, the following command will set it back to original defaults. Note that the default database password is ctf.
 
-cat /var/www/fbctf/database/schema.sql /var/www/fbctf/database/countries.sql /var/www/fbctf/database/logos.sql | mysql -u ctf -p fbctf
+`cat /var/www/fbctf/database/schema.sql /var/www/fbctf/database/countries.sql /var/www/fbctf/database/logos.sql | mysql -u ctf -p fbctf`  
 
-The admin password must then be reset using these instructions above within How do I reset the database from the command line?.
+The admin password must then be reset using these instructions above within _How do I reset the database from the command line_?.
 
 ## How do I update the platform after new merges take place?
 
-FBCTF can be updated by running the provision script in a special mode. Keep in mind that you should run it from the folder /var/www/fbctf:
+FBCTF can be updated by running the provision script in a special mode. Keep in mind that you should run it from the folder `/var/www/fbctf`:
 
-./extra/provision.sh -m prod -U -s $PWD -d /var/www/fbctf
-./extra/provision.sh -m <mode_of_operation> -U -s <path_to_fbctf_code> -d <destionation_path> 
-Run ./extra/provision.sh -h for full help with all the parameters.
+`./extra/provision.sh -m prod -U -s $PWD -d /var/www/fbctf`  
+`./extra/provision.sh -m <mode_of_operation> -U -s <path_to_fbctf_code> -d <destionation_path>`  
 
+Run `./extra/provision.sh -h` for full help with all the parameters.
 
 Note that any database changes must be manually updated at this time. This means the updated code may be incompatible with the current database schema. Thus, you should only update if you are comfortable dropping and recreating the database, or if you are comfortable fixing the database schema manually.
 
-If you do reset the database, you can import your previous game data.  See the Admin Guide for more details.
+If you do reset the database, you can import your previous game data.  See the [Admin Guide](https://github.com/facebook/fbctf/wiki/Admin-Guide) for more details.
 
 ## When and how should I flush memcached?
 
@@ -209,15 +208,15 @@ Memcached is utilized for the FBCTF platform, in order to make efficient use of 
 
 When performing all actions through the FBCTF platform, Memcached will be flushed automatically when appropriate. However, if changes are being made to the database outside the platform (manually, or via scripting), Memcached must be flushed in many cases. This can be done by running the following command:
 
-echo 'flush_all' | nc localhost 11211
+`echo 'flush_all' | nc localhost 11211`  
 
 ## How can teams utilize custom icons?
 
-Teams must self-register in order to use custom icons. While registering, click Upload Your Own and select a support image type. This currently includes the JPG, GIF, and PNG image types. The size of the custom icon must be below 1000KB. After selecting your icon in the upload screen, a preview will be displayed on the screen. Once you are happy with the custom icon, click Sign Up.
+Teams must self-register in order to use custom icons. While registering, click _Upload Your Own_ and select a support image type. This currently includes the JPG, GIF, and PNG image types. The size of the custom icon must be below 1000KB. After selecting your icon in the upload screen, a preview will be displayed on the screen. Once you are happy with the custom icon, click _Sign Up_.
 
 ## How do I prevent unauthorized teams from signing up during an event?
 
-Utilize the Tokenized Registration Type under the admin panel. This prevents teams from signing up publicly, and event admins can distribute generated tokens to teams in order to register.
+Utilize the _Tokenized Registration Type_ under the admin panel. This prevents teams from signing up publicly, and event admins can distribute generated tokens to teams in order to register.
 
 ## What is the difference between Quizzes and Flags?
 
@@ -247,23 +246,22 @@ Yes. However, great care must be taken. Ensure you match database calls as made 
 
 It is also important that you understand how Memcached works with the FBCTF platform. In general, flush Memcached after making any changes to the database. This can be performed by running the following command:
 
-echo 'flush_all' | nc localhost 11211
+`echo 'flush_all' | nc localhost 11211`  
 
 ## How do I make a code change to FBCTF in Production Mode?
 
 In production mode, FBCTF utilizes HHVM in Repo Authoritative Mode. This compiles the PHP source files into a bytecode repo, increasing speed and efficiency. When code changes are made to the PHP source files, the HHVM repo must be rebuilt. After making your code changes, run the following commands to rebuild the HHVM repo:
 
-
-sudo rm /var/cache/hhvm/hhvm.hhbc
+```sudo rm /var/cache/hhvm/hhvm.hhbc
 sudo hhvm-repo-mode enable "/var/www/fbctf"
 sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc
 sudo service hhvm start
-sudo service nginx restart
+sudo service nginx restart```
 
 Client side code changes will require you to run grunt:
 
-cd /var/www/fbctf
-grunt --force
+`cd /var/www/fbctf`  
+`grunt --force`  
 
 ## How can I backup and restore an event using the Database?
 
@@ -271,15 +269,15 @@ Backup and restoration of entire events can be done either through the FBCTF pla
 
 Through the FBCTF Platform:
 
-1. Click the Controls tab under the Game Admin panel.
-2. Click Export Full Game to export your event.
-3. Click Import Full Game to import your saved event.
+1. Click the _Controls_ tab under the Game Admin panel.
+2. Click _Export Full Game_ to export your event.
+3. Click _Import Full Game_ to import your saved event.
 
 Through the Command Line:
 
-1. Backup database by typing mysqldump -u ctf -p fbctf > backup.sql
-2. Restore database by typing cat backup.sql | mysql -u ctf -p fbctf
-3. Flush Memcached by typing echo 'flush_all' | nc localhost 11211
+1. Backup database by typing `mysqldump -u ctf -p fbctf > backup.sql`  
+2. Restore database by typing `cat backup.sql | mysql -u ctf -p fbctf`  
+3. Flush Memcached by typing `echo 'flush_all' | nc localhost 11211`  
 
 Note that Memcached should always be flushed after any type of data import outside of the platform.
 
