@@ -17,7 +17,7 @@ First ensure the platform is configured correctly by utilizing the following ste
 * Ensure no other HTTP servers are installed, such as Apache. The platform utilizes NGINX. Restart the system after any HTTP server changes.
 * Disable any Ad Blocker software.
 * Carefully read the provisioning script output to ensure there are no errors during installation.
-* Examine the output of curl -vk https://localhost on the platform system.
+* Examine the output of `curl -vk https://localhost` on the platform system.
 
 Next, review the server-side logs and client-side errors, by utilizing the details from the section above, Debug general issues with FBCTF.
 
