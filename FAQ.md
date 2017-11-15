@@ -96,7 +96,7 @@ You can find a FBCTF created template of general rules for an event [here](https
 
 The difficulty of any the game depends entirely on the challenges chosen by the organizer. The user experience itself was designed to be easy enough for anyone to use. Facebook has hosted CTFs across all age and skill levels from middle school to advanced security engineers.
 
-To see examples of challenges you can use in the platform and their difficulty level, see the _Where can I find challenges for the FBCTF platform_ section above.
+To see examples of challenges you can use in the platform and their difficulty level, see the [Where can I find challenges for the FBCTF platform](#where-can-i-find-challenges-for-the-fbctf-platform) section above.
 
 ## Can I run the platform without SSL?
 
