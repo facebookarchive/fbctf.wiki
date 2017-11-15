@@ -171,8 +171,10 @@ By default, the FBCTF platform is installed in `/var/www/fbctf`
 
 If you lose or forget the admin password for the platform, run the following commands from the fbctf folder. The parameters must be changed if you have not utilized the defaults in the database name, user, and password:
 
-`source ./extra/lib.sh`  
-`set_password new_password ctf ctf fbctf $PWD`  
+```
+source ./extra/lib.sh
+set_password new_password ctf ctf fbctf $PWD
+```
 
 These are arguments you can specify to the script:
 
@@ -194,8 +196,10 @@ The admin password must then be reset using these instructions above within _How
 
 FBCTF can be updated by running the provision script in a special mode. Keep in mind that you should run it from the folder `/var/www/fbctf`:
 
-`./extra/provision.sh -m prod -U -s $PWD -d /var/www/fbctf`  
-`./extra/provision.sh -m <mode_of_operation> -U -s <path_to_fbctf_code> -d <destionation_path>`  
+```
+./extra/provision.sh -m prod -U -s $PWD -d /var/www/fbctf
+./extra/provision.sh -m <mode_of_operation> -U -s <path_to_fbctf_code> -d <destionation_path>
+```
 
 Run `./extra/provision.sh -h` for full help with all the parameters.
 
@@ -263,8 +267,10 @@ sudo service nginx restart
 
 Client side code changes will require you to run grunt:
 
-`cd /var/www/fbctf`  
-`grunt --force`  
+```
+cd /var/www/fbctf
+grunt --force
+```
 
 ## How can I backup and restore an event using the Database?
 
