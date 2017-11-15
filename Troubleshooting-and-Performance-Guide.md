@@ -5,7 +5,7 @@ For server-side issues, always check the HHVM and NGINX logs. These are located 
 `/var/log/nginx/error.log`  
 `/var/log/hhvm/error.log`  
 
-You can additionally modify: `/etc/hhvm/server.ini` to utilize a debugger with HHVM. Instructions can be found here.
+You can additionally modify: `/etc/hhvm/server.ini` to utilize a debugger with HHVM. Instructions can be found [here] (https://docs.hhvm.com/hhvm/configuration/INI-settings#debugger).
 
 For client-side issues, check the Development Tools Console in Firefox or Chrome for any warnings or errors.
 
