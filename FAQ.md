@@ -125,7 +125,7 @@ See the [Troubleshooting and Performance Guide](https://github.com/facebook/fbct
 
 ## Can I host a large event using the FBCTF platform?
 
-Yes. How large depends on a number of factors as shown in the above section, _How many users can the FBCTF instance support_?
+Yes. How large depends on a number of factors as shown in the above section, [How many users can the FBCTF instance support](#how-many-users-can-the-fbctf-instance-support)?
 
 Utilizing a Large EC2 Instance, events of up to 70 teams have successfully been run.
 
