@@ -29,7 +29,7 @@ In order for teams to capture levels, several options must be enabled in the adm
 * Ensure Scoring is enabled.
 * Ensure the Team in question is enabled.
 * Remind Teams that all Flags are case sensitive.
-* Remember:  Non-Visible Teams will not show up on the scoreboard.
+* **Remember**:  Non-Visible Teams will not show up on the scoreboard.
 
 ## Code changes are not showing up or taking effect
 
@@ -97,7 +97,7 @@ Restart the MySQL process with the following command:
 
 Production servers intended for large events must be tuned properly to perform up to expectations and avoid system limits.
 
-Information on the supported kernel values can be found here.
+Information on the supported kernel values can be found [here](https://www.kernel.org/doc/Documentation/sysctl/).
 
 Open the sysctl.conf file in a file editor:
 
@@ -126,7 +126,7 @@ Apply and save your sysctl changes:
 
 Production servers intended for large events must be tuned properly to perform up to expectations and avoid system limits. Configure the appropriate interface(s) in order to better handle traffic.
 
-Documentation for network tuning can be found here.
+Documentation for network tuning can be found [here](https://access.redhat.com/sites/default/files/attachments/20150325_network_performance_tuning.pdf).
 
 Edit the txqueuelen to suite your needs and run the following command to initiate immediate changes to your interface(s):
 
@@ -181,7 +181,7 @@ Also ensure you are making the ulimit changes in /etc/security/limits.conf and t
 
 Production servers intended for large events must be tuned properly to perform up to expectations and avoid system limits.
 
-Documentation for the supported configuration values of NGINX can be found here.
+Documentation for the supported configuration values of NGINX can be found [here](https://nginx.org/en/docs/).
 
 Modify the values to suite your needs and make the following changes to the NGINX configuration file in order to ensure optimal performance:
 
