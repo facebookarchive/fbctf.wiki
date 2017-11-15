@@ -178,7 +178,9 @@ set_password new_password ctf ctf fbctf $PWD
 
 These are arguments you can specify to the script:
 
-`set_password <new_password> <db_user> <db_password> <db_name> <present working directory>`  
+```
+set_password <new_password> <db_user> <db_password> <db_name> <present working directory>
+```
 
 ## How can I debug issues with FBCTF?
 
