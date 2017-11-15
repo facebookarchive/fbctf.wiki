@@ -188,7 +188,9 @@ See the [Troubleshooting and Performance Guide](https://github.com/facebook/fbct
 
 If you need to reset your database, the following command will set it back to original defaults. Note that the default database password is ctf.
 
-`cat /var/www/fbctf/database/schema.sql /var/www/fbctf/database/countries.sql /var/www/fbctf/database/logos.sql | mysql -u ctf -p fbctf`  
+```
+cat /var/www/fbctf/database/schema.sql /var/www/fbctf/database/countries.sql /var/www/fbctf/database/logos.sql | mysql -u ctf -p fbctf
+```
 
 The admin password must then be reset using these instructions above within _How do I reset the database from the command line_?.
 
