@@ -253,11 +253,13 @@ It is also important that you understand how Memcached works with the FBCTF plat
 
 In production mode, FBCTF utilizes HHVM in Repo Authoritative Mode. This compiles the PHP source files into a bytecode repo, increasing speed and efficiency. When code changes are made to the PHP source files, the HHVM repo must be rebuilt. After making your code changes, run the following commands to rebuild the HHVM repo:
 
-```sudo rm /var/cache/hhvm/hhvm.hhbc
+```
+sudo rm /var/cache/hhvm/hhvm.hhbc
 sudo hhvm-repo-mode enable "/var/www/fbctf"
 sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc
 sudo service hhvm start
-sudo service nginx restart```
+sudo service nginx restart
+```
 
 Client side code changes will require you to run grunt:
 
@@ -296,7 +298,8 @@ No. Teams take no penalty for answering levels incorrectly. Only the Default Bon
 
 The FBCTF platform has built-in import and export functions on the Controls admin page. You can create levels externally using a standardized JSON format, as shown below:
 
-```{
+```
+{
     "levels": [
         {
             "type": "quiz",
@@ -344,4 +347,5 @@ The FBCTF platform has built-in import and export functions on the Controls admi
             "penalty": 0
         }
     ]
-}```
+}
+```
