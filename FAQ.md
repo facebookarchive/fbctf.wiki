@@ -17,11 +17,11 @@ Facebook CTF is provided with a Attribution-Non Commercial Creative Commons (CC 
 
 ## How do I use Facebook's CTF?
 
-Organize a competition. This can be with as few as two participants and up to several thousand. Players can participate in-person, online, or a combination of the two.
-Follow the setup instructions in GitHub repo to spin up the platform infrastructure.
-Enter challenges into Admin Panel. For a step-by-step guide, please see the demo_levels file in the repo.
-Register participants in teams
-Hack away!
+* Organize a competition. This can be with as few as two participants and up to several thousand. Players can participate in-person, online, or a combination of the two.
+* Follow the setup instructions in GitHub repo to spin up the platform infrastructure.
+* Enter challenges into Admin Panel. For a step-by-step guide, please see the demo_levels file in the repo.
+* Register participants in teams
+* Hack away!
 
 ## How can I contribute to the FBCTF Platform?
 
@@ -51,30 +51,28 @@ Start with the Quick Setup Guide, from there you can learn more about administra
 
 Start by looking through the provided documentation:
 
-
-Readme
-Frequently Asked Questions
-Troubleshooting and Performance Guide
+* Readme
+* Frequently Asked Questions
+* Troubleshooting and Performance Guide
 
 Remember that if you are having an issue, chances are high that somebody else has experienced it in the past. Search through the GitHub FBCTF Issues section.
 
 Examine your installation and operational logs. At times these logs will provide a clear answer to your issue. Look through the following logs, and note any anomalies:
 
-
-/var/log/hhvm/error.log
-/var/log/nginx/error.log
-Output of provision.sh script
+* /var/log/hhvm/error.log
+* /var/log/nginx/error.log
+* Output of provision.sh script
 
 If you still cannot find any information to resolve your issue, please post under the GitHub FBCTF Issues section. When posting your issue, ensure you include as much information as possible. This will assist developers with tracking down and resolving your issue. Include the following information in your post:
 
 
-Informative and Concise Subject for your Issue
-Current version of FBCTF installed (commit head)
-System and Installation details, such as the Linux distribution used, and installation method you chose.
-Detailed description of the problem. Include steps to reproduce the problem when possible.
-Screenshots to help describe the problem when appropriate.
-Relevant output from any logs examined above.
-All steps you have taken to resolve the issue.
+* Informative and Concise Subject for your Issue
+* Current version of FBCTF installed (commit head)
+* System and Installation details, such as the Linux distribution used, and installation method you chose.
+* Detailed description of the problem. Include steps to reproduce the problem when possible.
+* Screenshots to help describe the problem when appropriate.
+* Relevant output from any logs examined above.
+* All steps you have taken to resolve the issue.
 
 ## I found a bug, what should I do?
 
@@ -114,19 +112,18 @@ Running FBCTF on a cloud platform provides many benefits for public competition,
 
 It is extremely important to note that there are many variables when considering how many users the platform can support. General guidelines are shown in other sections, but depend on factors such as:
 
-Hardware (CPU, Memory, Network Throughput)
-Number of Levels (Flags, Quizzes, and Bases)
-Number of Captures by Players
-Length of Event (Shorter events are far more intensive on the platform)
-Registrations Enabled During Event (This causes frequent Memcached flushes)
-Scoreboard Refresh Rate (Default: 5 Seconds)
+* Hardware (CPU, Memory, Network Throughput)
+* Number of Levels (Flags, Quizzes, and Bases)
+* Number of Captures by Players
+* Length of Event (Shorter events are far more intensive on the platform)
+* Registrations Enabled During Event (This causes frequent Memcached flushes)
+* Scoreboard Refresh Rate (Default: 5 Seconds)
 
 The FBCTF platform can handle thousands of users when properly configured and load balanced in a multi-server setup. Like any large deployment, you should ensure the platform is well tuned and tested before the event.
 
 See the Troubleshooting and Performance Guide for more details on tuning performance.
 
 ## Can I host a large event using the FBCTF platform?
-
 
 Yes. How large depends on a number of factors as shown in the above section, How many users can the FBCTF instance support?
 
@@ -274,17 +271,15 @@ Backup and restoration of entire events can be done either through the FBCTF pla
 
 Through the FBCTF Platform:
 
-
-Click the Controls tab under the Game Admin panel.
-Click Export Full Game to export your event.
-Click Import Full Game to import your saved event.
+1. Click the Controls tab under the Game Admin panel.
+2. Click Export Full Game to export your event.
+3. Click Import Full Game to import your saved event.
 
 Through the Command Line:
 
-
-Backup database by typing mysqldump -u ctf -p fbctf > backup.sql
-Restore database by typing cat backup.sql | mysql -u ctf -p fbctf
-Flush Memcached by typing echo 'flush_all' | nc localhost 11211
+1. Backup database by typing mysqldump -u ctf -p fbctf > backup.sql
+2. Restore database by typing cat backup.sql | mysql -u ctf -p fbctf
+3. Flush Memcached by typing echo 'flush_all' | nc localhost 11211
 
 Note that Memcached should always be flushed after any type of data import outside of the platform.
 
