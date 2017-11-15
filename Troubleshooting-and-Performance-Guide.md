@@ -35,11 +35,11 @@ In order for teams to capture levels, several options must be enabled in the adm
 
 In production mode, FBCTF utilizes HHVM in Repo Authoritative Mode. This compiles the PHP source files into a bytecode repo, increasing speed and efficiency. When code changes are made to the PHP source files, the HHVM repo must be rebuilt. After making your code changes, run the following commands to rebuild the HHVM repo:
 
-`sudo rm /var/cache/hhvm/hhvm.hhbc
-sudo hhvm-repo-mode enable "/var/www/fbctf"
-sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc
-sudo service hhvm start
-sudo service nginx restart`  
+`sudo rm /var/cache/hhvm/hhvm.hhbc`
+`sudo hhvm-repo-mode enable "/var/www/fbctf"`
+`sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc`
+`sudo service hhvm start`
+`sudo service nginx restart`
 
 Client side code changes will require you to run grunt:
 
@@ -105,18 +105,18 @@ Open the sysctl.conf file in a file editor:
 
 Edit the following options to suite your needs, and add the lines to the sysctl configuration file:
 
-`net.core.rmem_max = 16777216
-net.core.wmem_max = 16777216 
-net.ipv4.tcp_tw_recycle = 1
-net.ipv4.tcp_tw_reuse = 1
-net.ipv4.tcp_max_syn_backlog = 4096
-net.ipv4.tcp_syncookies = 1
-net.core.somaxconn = 1024
-net.core.netdev_max_backlog = 2000
-kernel.sched_migration_cost_ns = 5000000
-fs.file-max = 1000000
-net.ipv4.ip_nonlocal_bind = 1
-net.ipv4.ip_local_port_range = 10000 61000`  
+`net.core.rmem_max = 16777216`
+`net.core.wmem_max = 16777216 `
+`net.ipv4.tcp_tw_recycle = 1`
+`net.ipv4.tcp_tw_reuse = 1`
+`net.ipv4.tcp_max_syn_backlog = 4096`
+`net.ipv4.tcp_syncookies = 1`
+`net.core.somaxconn = 1024`
+`net.core.netdev_max_backlog = 2000`
+`kernel.sched_migration_cost_ns = 5000000`
+`fs.file-max = 1000000`
+`net.ipv4.ip_nonlocal_bind = 1`
+`net.ipv4.ip_local_port_range = 10000 61000`
 
 Apply and save your sysctl changes:
 
@@ -150,8 +150,8 @@ Edit the limits configuration file in order to increase the open file handles li
 
 Edit the following lines to suite your needs and enter them into the file in order to increase both the soft and hard limits:
 
-`*               soft    nofile            1000000
-*               hard    nofile            1000000`  
+`*               soft    nofile            1000000`
+`*               hard    nofile            1000000`
 
 Reboot your server afterwards to ensure these changes take effect with all appropriate processes.
 
@@ -189,27 +189,27 @@ Modify the values to suite your needs and make the following changes to the NGIN
 
 Update the top level section:
 
-`worker_processes auto;
-worker_rlimit_nofile 1000000;`  
+`worker_processes auto;`
+`worker_rlimit_nofile 1000000; `
 
 Update the events section:
 
-`worker_connections 500000;
-multi_accept on;
-use epoll;`  
+`worker_connections 500000;`
+`multi_accept on;`
+`use epoll;`
 
 Update the http section:
 
-`keepalive_timeout 90;
-send_timeout 120;
-reset_timedout_connection on;
-fastcgi_keep_conn on;
-fastcgi_read_timeout 90s;
+`keepalive_timeout 90;`
+`send_timeout 120;`
+`reset_timedout_connection on;`
+`fastcgi_keep_conn on;`
+`fastcgi_read_timeout 90s;`
 
-open_file_cache max=200000 inactive=20s;
-open_file_cache_valid 30s;
-open_file_cache_min_uses 2;
-open_file_cache_errors on;`  
+`open_file_cache max=200000 inactive=20s;`
+`open_file_cache_valid 30s;`
+`open_file_cache_min_uses 2;`
+`open_file_cache_errors on;`
 
 Save the NGINX configuration file and ensure you restart the NGINX service:
 
