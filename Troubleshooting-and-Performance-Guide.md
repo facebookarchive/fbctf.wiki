@@ -35,11 +35,11 @@ In order for teams to capture levels, several options must be enabled in the adm
 
 In production mode, FBCTF utilizes HHVM in Repo Authoritative Mode. This compiles the PHP source files into a bytecode repo, increasing speed and efficiency. When code changes are made to the PHP source files, the HHVM repo must be rebuilt. After making your code changes, run the following commands to rebuild the HHVM repo:
 
-`sudo rm /var/cache/hhvm/hhvm.hhbc`  
-`sudo hhvm-repo-mode enable "/var/www/fbctf"`  
-`sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc`  
-`sudo service hhvm start`  
-`sudo service nginx restart`  
+`sudo rm /var/cache/hhvm/hhvm.hhbc
+sudo hhvm-repo-mode enable "/var/www/fbctf"
+sudo chown www-data:www-data /var/cache/hhvm/hhvm.hhbc
+sudo service hhvm start
+sudo service nginx restart`  
 
 Client side code changes will require you to run grunt:
 
