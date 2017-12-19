@@ -2,7 +2,7 @@
 
 This guide is intended to help you get the platform up and running with as little effort as possible.
 
-Please note that this guide is to be used with Ubuntu 14.04 LTS as the host operating system.  Other Linux distributions or operating systems are not _supported_ by the quick setup process.
+Please note that this guide is to be used with Ubuntu 16.04 LTS as the host operating system.  Other Linux distributions or operating systems are not _supported_ by the quick setup process.
 
 This guide details the quick setup mode which provides a streamlined and consistent build of the platform but offers less flexibility when compared to a custom installation.  If you would prefer to perform a custom installation, please see the [Development Installation Guide](https://github.com/facebook/fbctf/wiki/Installation-Guide,-Development) or [Production Installation Guide](https://github.com/facebook/fbctf/wiki/Installation-Guide,-Production).
 
