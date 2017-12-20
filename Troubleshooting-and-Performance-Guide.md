@@ -15,9 +15,9 @@ For client-side issues, check the Development Tools Console in Firefox or Chrome
 
 First ensure the platform is configured correctly by utilizing the following steps:
 
-* Ensure Ubuntu 14.04 x64 is being utilized. The platform is only supported on this distro.
+* Ensure Ubuntu 16.04 x64 (Xenial) is being utilized. The platform is only supported on this distro.
 * Ensure no other HTTP servers are installed, such as Apache. The platform utilizes NGINX. Restart the system after any HTTP server changes.
-* Disable any Ad Blocker software.
+* Disable any Ad Blocker software on your client.
 * Carefully read the provisioning script output to ensure there are no errors during installation.
 * Examine the output of `curl -vk https://localhost` on the platform system.
 
@@ -65,7 +65,7 @@ echo 'flush_all' | nc localhost 11211
 When troubleshooting issues with the FBCTF platform, you may find it helpful to enable the general query log. This log will show all queries for MySQL. To enable the general query log, edit the MySQL configuration file:
 
 ```
-sudo vi /etc/mysql/my.cnf
+sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf
 ```
 
 Locate the lines below, ensure they are not commented out, and take note of the log file location.
@@ -88,7 +88,7 @@ Please note that usage of the general query log will have a negative impact on p
 While MySQL binary logs can assist with data recovery and allow for data replication, they also inhibit database performance. To disable bin logging, edit the MySQL configuration file:
 
 ```
-sudo vi /etc/mysql/my.cnf
+sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf
 ```
 
 Comment out any lines beginning with log_bin, then save the MySQL configuration file. Restart the MySQL process with the following command:
@@ -102,7 +102,7 @@ sudo service mysql restart
 By default, MySQL is set to a connection limit of around 100. It is recommended that you increase the value for larger events. To increase the MySQL connection limit, edit the MySQL configuration file:
 
 ```
-sudo vi /etc/mysql/my.cnf
+sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf
 ```
 
 Locate the below line, ensure it is not commented out,  and edit the max connections as desired. Note that a single user has approximately two connections at any given time. Save the MySQL configuration file.
