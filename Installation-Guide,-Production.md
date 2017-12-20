@@ -289,11 +289,11 @@ mysql -u root --password=root -e "GRANT ALL PRIVILEGES ON fbctf.* TO 'ctf'@'loca
 mysql -u root --password=root -e "FLUSH PRIVILEGES;"
 ```
 
-Set admin password for FBCTF platform. Note that you will need to replace [Password] below.
+Set admin password for FBCTF platform. Note that you will need to replace **password **below.
 
 ```
 mysql -u root --password=root fbctf -e "DELETE FROM teams WHERE name='admin' AND admin=1"
-mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '`hhvm -f /var/www/fbctf/extra/hash.php "[Password]"`', 1, 1, 'admin', NOW())";
+mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '`hhvm -f /var/www/fbctf/extra/hash.php "**password**"`', 1, 1, 'admin', NOW())";
 ```
 
 Your installation should be complete! Access the IP address of the platform in your browser, then login at the upper right hand corner of the window using admin and the password you created.
