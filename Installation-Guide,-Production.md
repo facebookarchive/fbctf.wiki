@@ -128,14 +128,6 @@ Set the Message of the Day (MOTD) to the Facebook CTF banner:
 
 `sudo cp /var/www/fbctf/extra/motd-ctf.sh /etc/update-motd.d/10-help-text`
 
-Install Memcached, which will be used for web caching:
-
-`sudo apt-get install memcached`
-
-Install MySQL, for use as the database. By default the root password can be set to **root** during the interactive install:
-
-`sudo apt-get install mysql-server`
-
 Install HHVM, a virtual machine designed to run PHP Hack code:
 
 ```
@@ -182,7 +174,7 @@ sudo service hhvm restart
 
 Create the database connection file:
 
-`cat "/var/www/fbctf/extra/settings.ini.example" | sed "s/DATABASE/fbctf/g" | sed "s/MYUSER/ctf/g" | sed "s/MYPWD/ctf/g" > "/var/www/fbctf/settings.ini"`
+`cat "/var/www/fbctf/extra/settings.ini.example" | sed "s/DBHOST/127.0.0.1/g" | sed "s/DATABASE/$DB/g" | sed "s/MYUSER/$U/g" | sed "s/MYPWD/$P/g" | sed "s/MCHOST/127.0.0.1/g" | sudo tee "/var/www/fbctf/settings.ini"`
 
 Install node.js, a Java runtime:
 
@@ -210,24 +202,29 @@ Choose **one** of the following certificate options, depending on your installat
 
 Generate Self-Signed Certificate:
 
-`sudo mkdir /etc/nginx/certs`  
-`sudo openssl req -nodes -newkey rsa:2048 -keyout /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.csr -subj "/O=Facebook CTF"`  
-`sudo openssl x509 -req -days 365 -in /etc/nginx/certs/fbctf.csr -signkey /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.crt`  
+```
+sudo mkdir /etc/nginx/certs
+sudo openssl req -nodes -newkey rsa:2048 -keyout /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.csr -subj "/O=Facebook CTF"
+sudo openssl x509 -req -days 365 -in /etc/nginx/certs/fbctf.csr -signkey /etc/nginx/certs/fbctf.key -out /etc/nginx/certs/fbctf.crt
+```
 
 Utilize your own SSL Certificate. Note that you will need to replace [Path to SSL Cert PEM File] and [Path to SSL Key File] below:
 
-`sudo mkdir /etc/nginx/certs`  
-`sudo cp [Path to SSL Cert PEM File] /etc/nginx/certs/fbctf.crt`  
-`sudo cp [Path to SSL Key File] /etc/nginx/certs/fbctf.key`  
+```
+sudo mkdir /etc/nginx/certs
+sudo cp [Path to SSL Cert PEM File] /etc/nginx/certs/fbctf.crt
+sudo cp [Path to SSL Key File] /etc/nginx/certs/fbctf.key
+```
 
 Generate Let’s Encrypt Valid SSL Certificate. Note that you will need to replace [Email] and [Domain] below:
 
-`sudo mkdir /etc/nginx/certs`  
-`wget -q https://dl.eff.org/certbot-auto -O /usr/bin/certbot-auto`  
-`sudo chmod a+x /usr/bin/certbot-auto`  
-`/usr/bin/certbot-auto certonly -n --agree-tos --standalone --standalone-supported-challenges tls-sni-01 -m "[Email]" -d "[Domain]"`  
-`sudo ln -s "/etc/letsencrypt/live/[Domain]/fullchain.pem" /etc/nginx/certs/fbctf.crt || true`  
-`sudo ln -s "/etc/letsencrypt/live/[Domain]/privkey.pem" /etc/nginx/certs/fbctf.key || true`  
+```
+sudo mkdir /etc/nginx/certs
+wget -q https://dl.eff.org/certbot-auto -O /usr/bin/certbot-auto
+sudo chmod a+x /usr/bin/certbot-auto
+/usr/bin/certbot-auto certonly -n --agree-tos --standalone --standalone-supported-challenges tls-sni-01 -m "[Email]" -d "[Domain]"
+sudo ln -s "/etc/letsencrypt/live/[Domain]/fullchain.pem" /etc/nginx/certs/fbctf.crt || true
+sudo ln -s "/etc/letsencrypt/live/[Domain]/privkey.pem" /etc/nginx/certs/fbctf.key || true
 
 Install NGINX, a high performance web server:
 
@@ -235,67 +232,75 @@ Install NGINX, a high performance web server:
 
 Set NGINX configuration options:
 
-`sudo openssl dhparam -out /etc/nginx/certs/dhparam.pem 2048`  
+```
+sudo openssl dhparam -out /etc/nginx/certs/dhparam.pem 2048
+cat /var/www/fbctf/extra/nginx.conf | sed "s|CTFPATH|/var/www/fbctf/src|g" | sed "s|CER_FILE|/etc/nginx/certs/fbctf.crt|g" | sed "s|KEY_FILE|/etc/nginx/certs/fbctf.key|g" | sed "s|DHPARAM_FILE|/etc/nginx/certs/dhparam.pem|g" | sudo tee /etc/nginx/sites-available/fbctf.conf
+```
 
-`cat /var/www/fbctf/extra/nginx.conf | sed "s|CTFPATH|/var/www/fbctf/src|g" | sed "s|CER_FILE|/etc/nginx/certs/fbctf.crt|g" | sed "s|KEY_FILE|/etc/nginx/certs/fbctf.key|g" | sed "s|DHPARAM_FILE|/etc/nginx/certs/dhparam.pem|g" | sudo tee /etc/nginx/sites-available/fbctf.conf`
+Continue setting NGINX configuration options then finish by reloading the configuration and restarting:
 
-Continue setting NGINX configuration options:
+```
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo ln -sf /etc/nginx/sites-available/fbctf.conf /etc/nginx/sites-enabled/fbctf.conf
+sudo nginx -t
+sudo service nginx restart
+```
 
-`sudo rm -f /etc/nginx/sites-enabled/default`  
-`sudo ln -sf /etc/nginx/sites-available/fbctf.conf /etc/nginx/sites-enabled/fbctf.conf`  
+Create the attachments folder, and set ownership to www-data:
 
-Restart NGINX to finish:
+```
+sudo sudo mkdir -p "/var/www/fbctf/attachments"
+sudo sudo mkdir -p "/var/www/fbctf/attachments/deleted"
+sudo chown -R www-data:www-data "/var/www/fbctf/attachments"
+sudo chown -R www-data:www-data "/var/www/fbctf/attachments/deleted"
+```
 
-`sudo nginx -t`  
-`sudo service nginx restart`  
+Create the custom logos folder, and set ownership to www-data:
 
-Install Unison, a file synchronization tool:
+```
+sudo mkdir -p "/var/www/fbctf/src/data/customlogos"
+sudo chown -R www-data:www-data "/var/www/fbctf/src/data/customlogos"
+```
 
-`cd /`  
-`curl -sL https://www.archlinux.org/packages/extra/x86_64/unison/download/ | sudo tar Jx`  
+Install Memcached, which will be used for web caching:
 
-Create the FBCTF database:
+```
+sudo apt-get install memcached
+```
 
-`mysql -u root --password=root -e "CREATE DATABASE IF NOT EXISTS fbctf;"`
+Install MySQL, for use as the database. By default the root password can be set to **root** during the interactive install:
 
-Import the database schema:
+`sudo apt-get install mysql-server`
 
-`mysql -u root --password=root fbctf -e "source /var/www/fbctf/database/schema.sql;"`
+Create the FBCTF database and import all schemas required:
 
-Import the database countries:
-
-`mysql -u root --password=root fbctf -e "source /var/www/fbctf/database/countries.sql;"`
-
-Import the database logos:
-
-`mysql -u root --password=root fbctf -e "source /var/www/fbctf/database/logos.sql;"`
+```
+mysql -u root --password=root -e "CREATE DATABASE IF NOT EXISTS fbctf;"
+mysql -u root --password=root fbctf -e "source /var/www/fbctf/database/schema.sql;"
+mysql -u root --password=root fbctf -e "source /var/www/fbctf/database/countries.sql;"
+mysql -u root --password=root fbctf -e "source /var/www/fbctf/database/logos.sql;"
+```
 
 Create a database user. Note that by default you can use user **ctf** with password **ctf**:
 
-`mysql -u root --password=root -e "CREATE USER 'ctf'@'localhost' IDENTIFIED BY 'ctf';" || true`  
-`mysql -u root --password=root -e "GRANT ALL PRIVILEGES ON fbctf.* TO 'ctf'@'localhost';"`  
-`mysql -u root --password=root -e "FLUSH PRIVILEGES;"`  
-
-
+```
+mysql -u root --password=root -e "CREATE USER 'ctf'@'localhost' IDENTIFIED BY 'ctf';" || true
+mysql -u root --password=root -e "GRANT ALL PRIVILEGES ON fbctf.* TO 'ctf'@'localhost';"
+mysql -u root --password=root -e "FLUSH PRIVILEGES;"
+```
 
 Set admin password for FBCTF platform. Note that you will need to replace [Password] below.
 
-`mysql -u root --password=root fbctf -e "DELETE FROM teams WHERE name='admin' AND admin=1"`  
-``mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '`hhvm -f /var/www/fbctf/extra/hash.php "[Password]"`', 1, 1, 'admin', NOW())";``  
-
-Set the attachments folder to be world writable:
-
-`sudo chmod 777 "/var/www/fbctf/src/data/attachments"`  
-`sudo chmod 777 "/var/www/fbctf/src/data/attachments/deleted"`  
-
-Create and set the custom logos folder to be world writable:
-
-`sudo mkdir -p "/var/www/fbctf/src/data/customlogos"`  
-`sudo chmod 777 "/var/www/fbctf/src/data/customlogos"`  
+```
+mysql -u root --password=root fbctf -e "DELETE FROM teams WHERE name='admin' AND admin=1"
+mysql -u root --password=root fbctf -e "INSERT INTO teams (id, name, password_hash, admin, protected, logo, created_ts) VALUES (1, 'admin', '`hhvm -f /var/www/fbctf/extra/hash.php "[Password]"`', 1, 1, 'admin', NOW())";
+```
 
 Your installation should be complete! Access the IP address of the platform in your browser, then login at the upper right hand corner of the window using admin and the password you created.
 
 If you are having any issues, be sure to first examine the following logs for information:
 
-`/var/log/nginx/error.log`  
-`/var/log/hhvm/error.log`  
+```
+/var/log/nginx/error.log
+/var/log/hhvm/error.log
+```
