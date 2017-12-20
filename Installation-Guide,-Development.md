@@ -43,8 +43,10 @@ Next, install _Vagrant_ itself.
 
 After installing the Vagrant software, run the following commands to bring up the Vagrant VM and initiate installation of the FBCTF platform:
 
-`git clone https://github.com/facebook/fbctf`
-`cd fbctf`
+```
+git clone https://github.com/facebook/fbctf
+cd fbctf
+```
 
 [change VagrantFile parameters as desired]
 
@@ -56,8 +58,10 @@ If you are experiencing any issues, check the HHVM log for any errors:
 
 Also ensure that HHVM and NGINX are both running, by entering the commands below:
 
-`ps aux | grep nginx`
-`ps aux | grep hhvm`
+```
+ps aux | grep nginx
+ps aux | grep hhvm
+```
 
 You should now have a fully functioning FBCTF platform. This platform can be accessed at _https://10.10.10.5_ by default. Note that in development mode, the platform utilizes a self-signed SSL certificate.
 
@@ -81,9 +85,19 @@ Similar to Vagrant, Docker is a tool for building complete development environme
 
 The Docker VM will automatically run the provision script, which installs the FBCTF platform itself.
 
-First you will need to install _Docker_.
+Update repositories on the Ubuntu system, to ensure you are getting the latest packages:
 
-After installing Docker, clone the FBCTF project as shown below:
+`sudo apt-get update`
+
+Install _Docker_, a virtual container application:
+
+`sudo apt-get install docker-ce`
+
+After installing Docker, install git:
+
+`sudo apt-get install git`
+
+Clone the FBCTF project as shown below:
 
 `git clone https://github.com/facebook/fbctf`
 
@@ -93,15 +107,15 @@ Navigate to the *fbctf* directory:
 
 Run the following command to initiate a FBCTF Development installation. Do not forget the dot at the end of the line:
 
-`docker build --build-arg MODE=dev -t="fbctf_in_dev" .`
+`sudo docker build --build-arg MODE=dev -t="fbctf_in_dev" .`
 
 To bring up the Docker instance, run the below command:
 
-`docker run -p 80:80 -p 443:443 fbctf_in_dev`
+`sudo docker run --name fbctf -p 80:80 -p 443:443 fbctf_in_dev`
 
 After installing the FBCTF platform, access it through your web browser using the provided IP address.
 
-Login with the credentials admin and password by clicking the Login link at the top right of the window. You will then be redirected to the administration page. The gameboard can be accessed at the bottom of the navigation bar located on the left side of the window.
+Login with the credentials *admin* and *password* by clicking the Login link at the top right of the window. You will then be redirected to the administration page. The gameboard can be accessed at the bottom of the navigation bar located on the left side of the window.
 
 ## Manual (Alternate)
 
