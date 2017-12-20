@@ -12,10 +12,12 @@ The default admin username and password for the FBCTF platform will always be `a
 
 *Regardless* of your installation method, ensure the date and time is correct on your base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 16.04 x64 (Xenial):
 
-`sudo apt-get install ntp`  
-`sudo service ntp stop`  
-`sudo ntpd -gq`  
-`sudo service ntp start`  
+```
+sudo apt-get install ntp
+sudo service ntp stop
+sudo ntpd -gq
+sudo service ntp start
+```
 
 ## Vagrant (Preferred)
 
