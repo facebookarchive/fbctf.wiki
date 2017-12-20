@@ -96,6 +96,12 @@ You can find a FBCTF created template of general rules for an event [here](https
 
 The difficulty of any the game depends entirely on the challenges chosen by the organizer. The user experience itself was designed to be easy enough for anyone to use. Facebook has hosted CTFs across all age and skill levels from middle school to advanced security engineers.
 
+## How long can quiz and flag fields be?
+
+* Level Titles are restricted to 255 characters. Display wise they will line wrap if the content has sufficient spaces.
+* Level Descriptions are restricted to 65,535 characters. Display wise there should be no issues as they are inside of a scrolling box.
+* Level Answers are restricted to 65.535 characters.
+
 To see examples of challenges you can use in the platform and their difficulty level, see the [Where can I find challenges for the FBCTF platform](#where-can-i-find-challenges-for-the-fbctf-platform) section above.
 
 ## Can I run the platform without SSL?
