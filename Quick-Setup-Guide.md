@@ -12,8 +12,10 @@ You will need to select your mode, _production_ or _development_ before proceedi
 
 **Note that the following commands must be run before beginning your provision:**
 
-`sudo apt-get update`  
-`sudo apt-get install git`
+```
+sudo apt-get update
+sudo apt-get install git
+```
 
 ## Quick Setup Options
 
