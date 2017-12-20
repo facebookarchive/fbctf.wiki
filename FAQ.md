@@ -104,7 +104,7 @@ No, not without modification. The platform was designed only to run over HTTPS/S
 
 ## Can I run FBCTF in the Cloud?
 
-The FBCTF platform can be run on various cloud providers, including any Infrastructure as a Service (IaaS) platform. FBCTF can be run on any hypervisor or container that supports installation of Ubuntu 14.04. Additionally, FBCTF has been built using Vagrant and Docker, with the required configurations provided within the repository.
+The FBCTF platform can be run on various cloud providers, including any Infrastructure as a Service (IaaS) platform. FBCTF can be run on any hypervisor or container that supports installation of Ubuntu 16.04 (Xenial). Additionally, FBCTF has been built using Vagrant and Docker, with the required configurations provided within the repository.
 
 Running FBCTF on a cloud platform provides many benefits for public competition, or event across multiple sites. It is recommended that you utilize a production installation when using a cloud platform for an event.
 
@@ -207,7 +207,7 @@ FBCTF can be updated by running the provision script in a special mode. Keep in 
 
 Run `./extra/provision.sh -h` for full help with all the parameters.
 
-Note that any database changes must be manually updated at this time. This means the updated code may be incompatible with the current database schema. Thus, you should only update if you are comfortable dropping and recreating the database, or if you are comfortable fixing the database schema manually.
+Note that any new platform database changes must be manually updated at this time. This means the updated code may be incompatible with the current database schema. Thus, you should only update if you are comfortable dropping and recreating the database, or if you are comfortable fixing the database schema manually.
 
 If you do reset the database, you can import your previous game data.  See the [Admin Guide](https://github.com/facebook/fbctf/wiki/Admin-Guide) for more details.
 
