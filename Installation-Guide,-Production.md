@@ -8,7 +8,7 @@ Production is intended for live events utilizing the FBCTF platform. Installatio
 
 Please note that regardless of the installation method, your VM must have at least 2GB of memory. This is required for the Composer part of the installation.
 
-*Regardless* of your installation method, ensure the date and time is correct on your base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 14.04:
+*Regardless* of your installation method, ensure the date and time is correct on your base system. This will prevent certificate invalidation issues when downloading certain packages. Follow the below instructions to force a time update on Ubuntu 16.04:
 
 `sudo apt-get install ntp`  
 `sudo service ntp stop`  
@@ -17,7 +17,7 @@ Please note that regardless of the installation method, your VM must have at lea
 
 ## Manual (Preferred)
 
-Ubuntu 14.04 x64 should first be installed as the hosting system. This is currently the only supported operating system. Ensure that you only install the base system without extras such as LAMP. This will cause issues with the FBCTF installation.
+Ubuntu 16.04 x64 (Xenial) should first be installed as the hosting system. This is currently the only supported operating system. Ensure that you only install the base system without extras such as LAMP. This will cause issues with the FBCTF installation.
 
 Update repositories on the Ubuntu system, to ensure you are getting the latest packages:
 
@@ -92,7 +92,7 @@ Login with the credentials admin and the password generated at the end of the pr
 
 Some users may wish to break down the FBCTF platform installation, and perform all steps manually. The instructions can be found below. Note that parameters are left as their default values, but can be changed in many cases. This includes authentication information, certain folder locations, and how SSL certificates are generated.
 
-For any FBCTF installation, it is highly recommended that you utilize the supported operating system, Ubuntu 14.04 x64, and have at least 1GB of memory.
+For any FBCTF installation, it is highly recommended that you utilize the supported operating system, Ubuntu 16.04 x64 (Xenial), and have at least 1GB of memory.
 
 To get started with a manual installation, update your system repositories:
 
