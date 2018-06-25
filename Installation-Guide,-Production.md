@@ -80,7 +80,7 @@ Navigate to the *fbctf* directory:
 
 `cd fbctf`
 
-Run the following command to initiate a FBCTF Development installation. **Do not forget the dot at the end of the line**:
+Run the following command to initiate a FBCTF Production installation. **Do not forget the dot at the end of the line**:
 
 `sudo docker build --build-arg MODE=prod -t="fbctf_in_prod" .`
 
